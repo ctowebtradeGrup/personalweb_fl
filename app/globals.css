@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS — Market Terminal aesthetic
+   Light + Dark via [data-theme]
+   ============================================ */
+
+:root {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --surface-2: #F1F0EC;
+  --ink: #0A0E0F;
+  --ink-soft: #2A3230;
+  --muted: #5C6664;
+  --accent: #178A60;
+  --accent-soft: #178A6014;
+  --accent-down: #B5402A;
+  --line: #0A0E0F1A;
+  --line-strong: #0A0E0F33;
+  --grid-line: #178A600F;
+}
+
+[data-theme="dark"] {
+  --bg: #0A0E0F;
+  --surface: #101516;
+  --surface-2: #161D1E;
+  --ink: #ECF2F0;
+  --ink-soft: #C7D1CE;
+  --muted: #87938F;
+  --accent: #2ECC8F;
+  --accent-soft: #2ECC8F1A;
+  --accent-down: #E0654A;
+  --line: #ECF2F01A;
+  --line-strong: #ECF2F033;
+  --grid-line: #2ECC8F12;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-down: var(--accent-down);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /*
+    En producción (con acceso a internet), reemplaza estos por
+    next/font/google: Fraunces (display), Inter (sans), JetBrains Mono (mono).
+    Ver comentario al final de este archivo para el snippet listo para usar.
+  */
+  --font-display: "Source Serif 4", Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Scrollbar (subtle, webkit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ============================================
+   Signature: ticker tape animation
+   ============================================ */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker-scroll 38s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* ============================================
+   Candlestick background motif (hero)
+   ============================================ */
+.candle-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Fade-up reveal utility */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
+/* Numeric tabular figures for data alignment */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  ============================================
+  RESTAURAR GOOGLE FONTS EN PRODUCCIÓN
+  ============================================
+  Este entorno de desarrollo no tiene acceso a Google Fonts, por eso
+  se usan fuentes del sistema como fallback. Cuando despliegues el
+  proyecto (Vercel, etc.) con acceso a internet, sigue estos pasos:
+
+  1. En app/layout.tsx, añade:
+
+     import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+
+     const fraunces = Fraunces({
+       variable: "--font-fraunces",
+       subsets: ["latin"],
+       weight: ["400", "500", "600"],
+       style: ["normal", "italic"],
+     });
+     const inter = Inter({
+       variable: "--font-inter",
+       subsets: ["latin"],
+       weight: ["400", "500", "600", "700"],
+     });
+     const jbMono = JetBrains_Mono({
+       variable: "--font-jbmono",
+       subsets: ["latin"],
+       weight: ["400", "500", "600"],
+     });
+
+     // y agrega las variables a className del <html>:
+     // className={`${fraunces.variable} ${inter.variable} ${jbMono.variable} ...`}
+
+  2. En este archivo, cambia las variables --font-display, --font-sans
+     y --font-mono dentro de @theme inline para usar var(--font-fraunces),
+     var(--font-inter) y var(--font-jbmono) respectivamente.
+  ============================================
+*/
+
