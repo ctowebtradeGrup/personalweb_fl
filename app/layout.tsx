@@ -3,9 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
-  title: "F. Lechuga — Ingeniera de Software & Finanzas Cuantitativas",
+  title: "F. Lechuga — Ingeniero de Software & Finanzas Cuantitativas",
   description:
-    "Portafolio de F. Lechuga, desarrolladora de software especializada en sistemas financieros, datos de mercado y producto fintech.",
+    "Portafolio de F. Lechuga, desarrollador de software especializado en sistemas financieros, datos de mercado y producto fintech.",
 };
 
 export default function RootLayout({

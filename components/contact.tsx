@@ -30,11 +30,11 @@ export function Contact() {
 
             <div className="mt-9 flex flex-col gap-3">
               <a
-                href="mailto:sara.londono@example.com"
+                href="mailto:fabio.lechuga@example.com"
                 className="inline-flex items-center gap-3 text-sm text-ink hover:text-accent transition-colors"
               >
                 <Mail size={16} />
-                sara.londono@example.com
+                fabio.lechuga@example.com
               </a>
               <a
                 href="https://github.com"
@@ -43,7 +43,7 @@ export function Contact() {
                 className="inline-flex items-center gap-3 text-sm text-ink hover:text-accent transition-colors"
               >
                 <Code2 size={16} />
-                github.com/saralondono
+                github.com/fabiolechuga
               </a>
               <a
                 href="https://linkedin.com"
@@ -52,7 +52,7 @@ export function Contact() {
                 className="inline-flex items-center gap-3 text-sm text-ink hover:text-accent transition-colors"
               >
                 <Link2 size={16} />
-                linkedin.com/in/saralondono
+                linkedin.com/in/fabiolechuga
               </a>
             </div>
           </div>

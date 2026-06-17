@@ -32,7 +32,7 @@ export function Hero() {
             </h1>
 
             <p className="mt-7 max-w-xl text-lg text-ink-soft leading-relaxed">
-              Soy F. Lechuga, ingeniera de software con base en finanzas
+              Soy F. Lechuga, ingeniero de software con base en finanzas
               cuantitativas. Diseño y construyo sistemas que procesan datos de
               mercado en tiempo real, motores de pricing y productos fintech
               que necesitan ser correctos, no solo rápidos.
